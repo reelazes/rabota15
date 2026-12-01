@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="rabota15.MainPage">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Text="Битва против Монстра" FontSize="26"
+               FontAttributes="Bold" HorizontalOptions="Center"/>
+
+        <Grid Grid.Row="1" ColumnDefinitions="*,20,*">
+            <Border Grid.Column="0" BackgroundColor="#F7FFF7" Stroke="Gray" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 8" Margin="10" Padding="10">
+                <VerticalStackLayout Spacing="5">
+                    <Label x:Name="PlayerNameLabel" Text="Игрок" FontAttributes="Bold" FontSize="18" TextColor="Black"/>
+                    <Label x:Name="PlayerHealthLabel" Text=" HP: 100 / 100" TextColor="Black"/>
+                    <ProgressBar x:Name="PlayerHealthBar" HeightRequest="6" Progress="1" ProgressColor="#512BD4"/>
+                    <Label x:Name="PlayerPowerLabel" Text="Сила: 6-12" TextColor="Black" />
+                </VerticalStackLayout>
+            </Border>
+
+            <BoxView Grid.Column="1" BackgroundColor="Gray" WidthRequest="4" Margin="0,20"/>
+
+            <Border Grid.Column="2" BackgroundColor="#FFF7F7" Stroke="Gray" StrokeThickness="1"
+                    StrokeShape="RoundRectangle 8" Margin="10" Padding="10">
+                <VerticalStackLayout Spacing="5">
+                    <Label x:Name="MonsterNameLabel" Text="Монстр" FontAttributes="Bold" FontSize="18" TextColor="Black" />
+                    <Label x:Name="MonsterHealthLabel" Text=" HP: 80 / 80" TextColor="Black"/>
+                    <ProgressBar x:Name="MonsterHealthBar" HeightRequest="6" Progress="1" ProgressColor="#512BD4"/>
+                    <Label x:Name="MonsterPowerLabel" Text="Сила: 5-10" TextColor="Black"/>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+        <FlexLayout Grid.Row="2" Wrap="Wrap" HorizontalOptions="Center">
+            <Button x:Name="AttackButton" Text="Атаковать"
+            Margin="5" MinimumWidthRequest="100"
+            IsEnabled="False"
+            Clicked="AttackButton_Clicked"/>
+
+            <Button x:Name="HealButton" Text="Вылечиться"
+            Margin="5" MinimumWidthRequest="100"
+            IsEnabled="False"
+            Clicked="HealButton_Clicked"/>
+
+            <Button x:Name="SuperAttackButton" Text="Супер-атака"
+            Margin="5" MinimumWidthRequest="100"
+            IsEnabled="False"
+            Clicked="SuperAttackButton_Clicked"/>
+
+            <Button x:Name="NewGameButton" Text="Новая игра"
+            Margin="5" MinimumWidthRequest="100"
+            Clicked="NewGameButton_Clicked"/>
+        </FlexLayout>
+
+        <Border Grid.Row="3"
+        Stroke="Gray"
+        Padding="10"
+        BackgroundColor="White">
+            <ScrollView>
+                <Label x:Name="BattleLogLabel"
+               Text=""
+               TextColor="Black"
+               FontSize="14"
+               HorizontalOptions="Fill"
+               VerticalOptions="Start" />
+            </ScrollView>
+        </Border>
+    </Grid>
+
+</ContentPage>
